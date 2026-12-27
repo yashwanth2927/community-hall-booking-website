@@ -1,0 +1,6 @@
+{
+  "name": "Community Hall — Civic & Cultural Commons",
+  "description": "Book sunlit civic and cultural halls with interactive 3D tours, live date availability, arrangement planning, and community event discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

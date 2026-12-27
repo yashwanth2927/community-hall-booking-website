@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Hall Tour — Community Hall</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2cfe85098cf605f0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6F4423',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4C2708',
+        'primary-container': '#FFEDE4',
+        'on-primary-container': '#301400',
+        'secondary': '#8C5A32',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDCC4',
+        'on-secondary-container': '#2F1400',
+        'accent-gold': '#FCD34D',
+        'on-accent-gold': '#271A10',
+        'surface': '#FAF8F2',
+        'on-surface': '#271A10',
+        'surface-container-low': '#FEFCF6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F2F1EB',
+        'on-surface-variant': '#6A5C53',
+        'dark-brown': '#332215',
+        'on-dark-brown': '#FAF8F2',
+        'outline': '#B9A89E',
+        'outline-variant': '#E4E2DD',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-4 flex items-center justify-between gap-6">
+      <a href="../home/Home.html" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-on-primary shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 21V11a7 7 0 0 1 14 0v10" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 21h18" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-tight">Community Hall</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-widest">CIVIC &amp; CULTURAL COMMONS</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+        <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Home</span></a>
+        <a href="../home/Home.html#about" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">About</span></a>
+        <a href="../home/Home.html#halls" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5"><span data-design-text-token="label-lg">Halls</span></a>
+        <a href="../home/Home.html#facilities" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Facilities</span></a>
+        <a href="../home/Home.html#events" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Upcoming Events</span></a>
+        <a href="../home/Home.html#reviews" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Reviews</span></a>
+        <a href="../home/Home.html#contact" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Contact</span></a>
+        <a href="../your-details/YourDetails.html" data-component-id="button-nav" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change hover:bg-primary-hover">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a Hall</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Banner -->
+  <section class="relative h-52 flex items-center overflow-hidden">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwyb6AAx5MhLC6MBKdi1wcJL08c0CUP3rJUeheZB4cljvyynvdzoP7Ab_Fpy6uMfeBf2ezZSO9-4eKqqxlrvO3MFPFAP7lAyWCkd9EFJTWcH-S88AlENMbGJd6EzHdPipzfkt-tjC1t_GyZnjA6gKyyaLa4DtqgDDsF9KxQZR08FNzZG_KfkJDNOlNHpjko20xe2uv3iUNSLNFfr4s4C26s7JUNzeB6yFDiMzoF7gn7HaK6ED1T0MaS75C" alt="Community Hall banquet interior" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="ff583b73558f5d6b===../../images/hero_banquet_hall.jpg">
+    <div class="absolute inset-0 bg-dark-brown/75"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-page-margin w-full flex flex-col gap-2">
+      <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-accent-gold">Step 3 of 6</span>
+      <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-primary">3D Hall Tour</h1>
+    </div>
+  </section>
+
+  <main class="flex-1 py-12">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-8">
+
+      <!-- Progress Bar -->
+      <div class="rounded-xl border border-outline-variant bg-surface-container p-5">
+        <div class="flex items-center justify-between mb-3">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">3. Banyan Grand Hall — 3D Space Explorer</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">50% Complete</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+          <div class="h-full w-3/6 rounded-full bg-primary"></div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-wrap items-center justify-between gap-4">
+        <div role="tablist" aria-label="Hall areas" class="inline-flex flex-wrap items-center gap-2 rounded-full border border-outline-variant bg-surface-container p-1.5">
+          <button type="button" role="tab" aria-selected="true" data-img="../../images/hall_3d_tour_main.jpg" data-caption="Main Hall — 3D Isometric Cutaway" class="tour-tab rounded-full bg-primary px-4 py-2 text-on-primary text-label-lg font-label">Main Hall</button>
+          <button type="button" role="tab" aria-selected="false" data-img="../../images/hall_lotus.jpg" data-caption="Private Suite &amp; Green Rooms (4 Suites)" class="tour-tab rounded-full px-4 py-2 text-on-surface-variant hover:bg-surface-container-high text-label-lg font-label">Rooms</button>
+          <button type="button" role="tab" aria-selected="false" data-img="../../images/hall_dining_area.jpg" data-caption="Banquet Dining Wing — Buffet &amp; Seated Service" class="tour-tab rounded-full px-4 py-2 text-on-surface-variant hover:bg-surface-container-high text-label-lg font-label">Dining Area</button>
+          <button type="button" role="tab" aria-selected="false" data-img="../../images/hall_neem_courtyard.jpg" data-caption="Shaded 120-Car Valet Parking &amp; Drop-Off Porch" class="tour-tab rounded-full px-4 py-2 text-on-surface-variant hover:bg-surface-container-high text-label-lg font-label">Parking</button>
+          <button type="button" role="tab" aria-selected="false" data-img="../../images/hall_photoshoot_garden.jpg" data-caption="Sunlit Arch Veranda &amp; Garden Photoshoot Area" class="tour-tab rounded-full px-4 py-2 text-on-surface-variant hover:bg-surface-container-high text-label-lg font-label">Photoshoot Area</button>
+        </div>
+      </div>
+
+      <!-- 3D Viewer + Side Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Large 3D Hall Model -->
+        <section class="lg:col-span-8 rounded-xl border border-outline-variant bg-surface-container overflow-hidden shadow-sm">
+          <div class="relative h-[480px] bg-surface-container-high overflow-hidden flex items-center justify-center">
+            <img id="tour-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDgsQLW2D0YWCP2-ifh-CFSzQ0yb1bcbR3qx8uc5e81IGpBmGnNlSd4AdaAcOZBx-OAZgd_Tk7n5HognFe8m6jj5t0X6YNT4iErTvxYUdvRKJpc0-qh2FY1tNZ5W3vx1zQK4-rZilbtGuBljitBOnuUYFSSwxXzR-Df0FtRtyhRsOm9epyc8IvdO6fEtr-hES4buxoyCYa2zaFu1r18L1iS5I6ISnrIg8cCUKsU_GgL40Ev8jjuC0ue-VMZMw" alt="3D model of Banyan Grand Hall" class="w-full h-full object-cover transition-transform duration-surface-enter" data-stitch-original-src="d132307149b483a7===../../images/hall_3d_tour_main.jpg">
+
+            <!-- Top-left label -->
+            <div class="absolute top-4 left-4 rounded-full bg-dark-brown/85 px-4 py-2 text-on-dark-brown flex items-center gap-2">
+              <span class="material-symbols-outlined text-accent-gold text-title-md" aria-hidden="true">view_in_ar</span>
+              <span id="tour-caption" data-design-text-token="label-md" class="font-label text-label-md">Main Hall — 3D Isometric Cutaway</span>
+            </div>
+
+            <!-- Rotate & Zoom Controls -->
+            <div class="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-surface-container/95 border border-outline-variant p-1.5 shadow-sm">
+              <button id="rotate-left" type="button" aria-label="Rotate left" class="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_left</span>
+              </button>
+              <button id="rotate-right" type="button" aria-label="Rotate right" class="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_right</span>
+              </button>
+              <div class="w-px h-6 bg-outline-variant"></div>
+              <button id="zoom-out" type="button" aria-label="Zoom out" class="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_out</span>
+              </button>
+              <button id="zoom-in" type="button" aria-label="Zoom in" class="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Side Panel -->
+        <aside class="lg:col-span-4 rounded-xl border border-outline-variant bg-surface-container p-6 shadow-sm flex flex-col gap-5">
+          <div class="flex items-start justify-between gap-2 pb-4 border-b border-outline-variant">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Banyan Grand Hall</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Main Ballroom &amp; Garden Wing</p>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">$1,450</span>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-4">
+            <div class="rounded-lg bg-surface-container-low p-3 border border-outline-variant">
+              <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Seating Capacity</dt>
+              <dd data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums mt-0.5">600 Seats</dd>
+            </div>
+            <div class="rounded-lg bg-surface-container-low p-3 border border-outline-variant">
+              <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Climate</dt>
+              <dd data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Central AC</dd>
+            </div>
+            <div class="rounded-lg bg-surface-container-low p-3 border border-outline-variant">
+              <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Floor Size</dt>
+              <dd data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums mt-0.5">8,400 sq ft</dd>
+            </div>
+            <div class="rounded-lg bg-surface-container-low p-3 border border-outline-variant">
+              <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Facilities</dt>
+              <dd data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Stage &amp; AV</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-col gap-2">
+            <label for="guest-count" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Guest Count</label>
+            <input id="guest-count" type="number" value="350" min="50" max="600" class="w-full rounded-lg border border-outline-variant bg-surface-container px-4 py-2.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Seating Style</span>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" class="style-btn rounded-lg border-2 border-primary bg-primary-container/40 px-3 py-2.5 text-label-lg font-label text-on-primary-container">Round Tables</button>
+              <button type="button" class="style-btn rounded-lg border border-outline-variant bg-surface px-3 py-2.5 text-label-lg font-label text-on-surface-variant hover:border-primary">Rows</button>
+            </div>
+          </div>
+
+          <a href="../choose-your-date/ChooseYourDate.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3.5 text-on-primary shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Select This Hall</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark-brown text-on-dark-brown py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Community Hall • Civic &amp; Cultural Commons</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-brown/80">418 Commons Boulevard, Oakwood District • (555) 234-8910</span>
+    </div>
+  </footer>
+
+  <script>
+    const tourImg = document.getElementById('tour-image');
+    const tourCap = document.getElementById('tour-caption');
+    let scale = 1;
+    let angle = 0;
+
+    function updateTransform() {
+      tourImg.style.transform = `scale(${scale}) rotate(${angle}deg)`;
+    }
+
+    document.getElementById('zoom-in').addEventListener('click', () => { scale = Math.min(1.6, scale + 0.15); updateTransform(); });
+    document.getElementById('zoom-out').addEventListener('click', () => { scale = Math.max(1, scale - 0.15); updateTransform(); });
+    document.getElementById('rotate-left').addEventListener('click', () => { angle -= 5; updateTransform(); });
+    document.getElementById('rotate-right').addEventListener('click', () => { angle += 5; updateTransform(); });
+
+    document.querySelectorAll('.tour-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tour-tab').forEach((t) => {
+          t.classList.remove('bg-primary', 'text-on-primary');
+          t.classList.add('text-on-surface-variant');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('bg-primary', 'text-on-primary');
+        tab.classList.remove('text-on-surface-variant');
+        tab.setAttribute('aria-selected', 'true');
+        tourImg.src = tab.dataset.img;
+        tourCap.textContent = tab.dataset.caption;
+        scale = 1; angle = 0; updateTransform();
+      });
+    });
+
+    document.querySelectorAll('.style-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.style-btn').forEach((b) => {
+          b.className = 'style-btn rounded-lg border border-outline-variant bg-surface px-3 py-2.5 text-label-lg font-label text-on-surface-variant hover:border-primary';
+        });
+        btn.className = 'style-btn rounded-lg border-2 border-primary bg-primary-container/40 px-3 py-2.5 text-label-lg font-label text-on-primary-container';
+      });
+    });
+  </script>
+
+
+</body></html>

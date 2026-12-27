@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Your Date — Community Hall</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2cfe85098cf605f0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6F4423',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4C2708',
+        'primary-container': '#FFEDE4',
+        'on-primary-container': '#301400',
+        'secondary': '#8C5A32',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDCC4',
+        'on-secondary-container': '#2F1400',
+        'accent-gold': '#FCD34D',
+        'on-accent-gold': '#271A10',
+        'surface': '#FAF8F2',
+        'on-surface': '#271A10',
+        'surface-container-low': '#FEFCF6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F2F1EB',
+        'on-surface-variant': '#6A5C53',
+        'dark-brown': '#332215',
+        'on-dark-brown': '#FAF8F2',
+        'outline': '#B9A89E',
+        'outline-variant': '#E4E2DD',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-4 flex items-center justify-between gap-6">
+      <a href="../home/Home.html" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-on-primary shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 21V11a7 7 0 0 1 14 0v10" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 21h18" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-tight">Community Hall</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-widest">CIVIC &amp; CULTURAL COMMONS</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+        <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Home</span></a>
+        <a href="../home/Home.html#about" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">About</span></a>
+        <a href="../home/Home.html#halls" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5"><span data-design-text-token="label-lg">Halls</span></a>
+        <a href="../home/Home.html#facilities" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Facilities</span></a>
+        <a href="../home/Home.html#events" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Upcoming Events</span></a>
+        <a href="../home/Home.html#reviews" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Reviews</span></a>
+        <a href="../home/Home.html#contact" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Contact</span></a>
+        <a href="../your-details/YourDetails.html" data-component-id="button-nav" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change hover:bg-primary-hover">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a Hall</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Banner -->
+  <section class="relative h-52 flex items-center overflow-hidden">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwyb6AAx5MhLC6MBKdi1wcJL08c0CUP3rJUeheZB4cljvyynvdzoP7Ab_Fpy6uMfeBf2ezZSO9-4eKqqxlrvO3MFPFAP7lAyWCkd9EFJTWcH-S88AlENMbGJd6EzHdPipzfkt-tjC1t_GyZnjA6gKyyaLa4DtqgDDsF9KxQZR08FNzZG_KfkJDNOlNHpjko20xe2uv3iUNSLNFfr4s4C26s7JUNzeB6yFDiMzoF7gn7HaK6ED1T0MaS75C" alt="Community Hall banquet interior" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="ff583b73558f5d6b===../../images/hero_banquet_hall.jpg">
+    <div class="absolute inset-0 bg-dark-brown/75"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-page-margin w-full flex flex-col gap-2">
+      <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-accent-gold">Step 4 of 6</span>
+      <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-primary">Choose Your Date</h1>
+    </div>
+  </section>
+
+  <main class="flex-1 py-12">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-8">
+
+      <!-- Progress Bar -->
+      <div class="rounded-xl border border-outline-variant bg-surface-container p-5">
+        <div class="flex items-center justify-between mb-3">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">4. Date &amp; Session Availability</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">67% Complete</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+          <div class="h-full w-4/6 rounded-full bg-primary"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Monthly Calendar -->
+        <section class="lg:col-span-7 rounded-xl border border-outline-variant bg-surface-container p-6 shadow-sm flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">December 2026</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Banyan Grand Hall • Select an available green date</p>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1.5 text-label-md font-label text-on-success-container">
+                <span class="w-3 h-3 rounded-full bg-success" aria-hidden="true"></span> Available
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-label-md font-label text-on-error-container">
+                <span class="w-3 h-3 rounded-full bg-error" aria-hidden="true"></span> Reserved
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-2 text-center">
+            <span class="font-label text-label-md text-on-surface-variant py-1">Sun</span>
+            <span class="font-label text-label-md text-on-surface-variant py-1">Mon</span>
+            <span class="font-label text-label-md text-on-surface-variant py-1">Tue</span>
+            <span class="font-label text-label-md text-on-surface-variant py-1">Wed</span>
+            <span class="font-label text-label-md text-on-surface-variant py-1">Thu</span>
+            <span class="font-label text-label-md text-on-surface-variant py-1">Fri</span>
+            <span class="font-label text-label-md text-on-surface-variant py-1">Sat</span>
+
+            <!-- Empty offset for Dec 2026 starting Tuesday -->
+            <span></span><span></span>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">1</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">2</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">3</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">4</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">5</button>
+
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">6</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">7</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">8</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">9</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">10</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">11</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">12</button>
+
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">13</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">14</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">15</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">16</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">17</button>
+            <button type="button" class="cal-day rounded-lg bg-primary text-on-primary ring-2 ring-primary py-3 font-label text-label-lg tabular-nums">18</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">19</button>
+
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">20</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">21</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">22</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">23</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">24</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">25</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">26</button>
+
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">27</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">28</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">29</button>
+            <button type="button" class="cal-day rounded-lg bg-success-container text-on-success-container py-3 font-label text-label-lg tabular-nums hover:ring-2 hover:ring-primary">30</button>
+            <button type="button" disabled class="rounded-lg bg-error-container text-on-error-container py-3 font-label text-label-lg tabular-nums opacity-80 cursor-not-allowed">31</button>
+          </div>
+        </section>
+
+        <!-- Session Options & Nearest Free Dates -->
+        <aside class="lg:col-span-5 rounded-xl border border-outline-variant bg-surface-container p-6 shadow-sm flex flex-col gap-6">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Selected Date: <span id="selected-date-label" class="text-primary tabular-nums">Dec 18, 2026</span></h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">Choose your preferred session window.</p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <button type="button" class="slot-btn rounded-xl border border-outline-variant bg-surface p-4 text-left flex items-center justify-between hover:border-primary">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Morning</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">7:00 AM – 2:00 PM</p>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₹78,000</span>
+            </button>
+
+            <button type="button" class="slot-btn rounded-xl border-2 border-primary bg-primary-container/40 p-4 text-left flex items-center justify-between">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container">Evening</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">4:00 PM – 11:00 PM</p>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₹1,15,000</span>
+            </button>
+
+            <button type="button" class="slot-btn rounded-xl border border-outline-variant bg-surface p-4 text-left flex items-center justify-between hover:border-primary">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Full Day</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">7:00 AM – 11:30 PM</p>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₹1,65,000</span>
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Suggested Nearest Free Dates</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="rounded-full border border-outline-variant bg-surface-container px-3.5 py-1.5 text-label-md font-label text-primary tabular-nums hover:bg-primary-container/40">Fri, Dec 18</button>
+              <button type="button" class="rounded-full border border-outline-variant bg-surface-container px-3.5 py-1.5 text-label-md font-label text-primary tabular-nums hover:bg-primary-container/40">Tue, Dec 22</button>
+              <button type="button" class="rounded-full border border-outline-variant bg-surface-container px-3.5 py-1.5 text-label-md font-label text-primary tabular-nums hover:bg-primary-container/40">Sun, Dec 27</button>
+            </div>
+          </div>
+
+          <a href="../plan-your-arrangements/PlanYourArrangements.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3.5 text-on-primary shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark-brown text-on-dark-brown py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Community Hall • Civic &amp; Cultural Commons</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-brown/80">418 Commons Boulevard, Oakwood District • (555) 234-8910</span>
+    </div>
+  </footer>
+
+  <script>
+    const dateLabel = document.getElementById('selected-date-label');
+    document.querySelectorAll('.cal-day').forEach((day) => {
+      day.addEventListener('click', () => {
+        document.querySelectorAll('.cal-day').forEach((d) => {
+          d.classList.remove('bg-primary', 'text-on-primary', 'ring-2', 'ring-primary');
+          d.classList.add('bg-success-container', 'text-on-success-container');
+        });
+        day.classList.remove('bg-success-container', 'text-on-success-container');
+        day.classList.add('bg-primary', 'text-on-primary', 'ring-2', 'ring-primary');
+        dateLabel.textContent = `Dec ${day.textContent.trim()}, 2026`;
+      });
+    });
+
+    document.querySelectorAll('.slot-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot-btn').forEach((b) => {
+          b.className = 'slot-btn rounded-xl border border-outline-variant bg-surface p-4 text-left flex items-center justify-between hover:border-primary';
+        });
+        btn.className = 'slot-btn rounded-xl border-2 border-primary bg-primary-container/40 p-4 text-left flex items-center justify-between';
+      });
+    });
+  </script>
+
+
+</body></html>

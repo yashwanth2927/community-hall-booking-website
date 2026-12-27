@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Hall — Community Hall</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2cfe85098cf605f0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6F4423',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4C2708',
+        'primary-container': '#FFEDE4',
+        'on-primary-container': '#301400',
+        'secondary': '#8C5A32',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDCC4',
+        'on-secondary-container': '#2F1400',
+        'accent-gold': '#FCD34D',
+        'on-accent-gold': '#271A10',
+        'surface': '#FAF8F2',
+        'on-surface': '#271A10',
+        'surface-container-low': '#FEFCF6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F2F1EB',
+        'on-surface-variant': '#6A5C53',
+        'dark-brown': '#332215',
+        'on-dark-brown': '#FAF8F2',
+        'outline': '#B9A89E',
+        'outline-variant': '#E4E2DD',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-4 flex items-center justify-between gap-6">
+      <a href="../home/Home.html" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-on-primary shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 21V11a7 7 0 0 1 14 0v10" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 21h18" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-tight">Community Hall</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-widest">CIVIC &amp; CULTURAL COMMONS</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+        <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Home</span></a>
+        <a href="../home/Home.html#about" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">About</span></a>
+        <a href="../home/Home.html#halls" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5"><span data-design-text-token="label-lg">Halls</span></a>
+        <a href="../home/Home.html#facilities" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Facilities</span></a>
+        <a href="../home/Home.html#events" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Upcoming Events</span></a>
+        <a href="../home/Home.html#reviews" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Reviews</span></a>
+        <a href="../home/Home.html#contact" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Contact</span></a>
+        <a href="../your-details/YourDetails.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change hover:bg-primary-hover">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a Hall</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Banner -->
+  <section class="relative h-52 flex items-center overflow-hidden">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwyb6AAx5MhLC6MBKdi1wcJL08c0CUP3rJUeheZB4cljvyynvdzoP7Ab_Fpy6uMfeBf2ezZSO9-4eKqqxlrvO3MFPFAP7lAyWCkd9EFJTWcH-S88AlENMbGJd6EzHdPipzfkt-tjC1t_GyZnjA6gKyyaLa4DtqgDDsF9KxQZR08FNzZG_KfkJDNOlNHpjko20xe2uv3iUNSLNFfr4s4C26s7JUNzeB6yFDiMzoF7gn7HaK6ED1T0MaS75C" alt="Community Hall banquet interior" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="ff583b73558f5d6b===../../images/hero_banquet_hall.jpg">
+    <div class="absolute inset-0 bg-dark-brown/75"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-page-margin w-full flex flex-col gap-2">
+      <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-accent-gold">Step 2 of 6</span>
+      <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-primary">Find Your Hall</h1>
+    </div>
+  </section>
+
+  <main class="flex-1 py-12">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-10">
+
+      <!-- Progress Bar -->
+      <div class="rounded-xl border border-outline-variant bg-surface-container p-5">
+        <div class="flex items-center justify-between mb-3">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">2. Preferences &amp; Hall Brochures</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">33% Complete</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+          <div class="h-full w-2/6 rounded-full bg-primary"></div>
+        </div>
+      </div>
+
+      <!-- Questions Grid -->
+      <section class="rounded-xl border border-outline-variant bg-surface-container p-8 shadow-sm flex flex-col gap-6">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tell Us About Your Gathering</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">Select your preferences below to highlight the best-fitting hall brochure.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Event Type</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="chip-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md font-label">Reception</button>
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label hover:border-primary">Workshop</button>
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label hover:border-primary">Concert</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Guests</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label tabular-nums hover:border-primary">Up to 80</button>
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label tabular-nums hover:border-primary">180–300</button>
+              <button type="button" class="chip-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md font-label tabular-nums">300–600</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">AC or Non-AC</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="chip-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md font-label">Central AC</button>
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label hover:border-primary">Non-AC</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Budget</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label tabular-nums hover:border-primary">$300–$600</button>
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label tabular-nums hover:border-primary">$600–$1,000</button>
+              <button type="button" class="chip-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md font-label tabular-nums">$1,000+</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Dining</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="chip-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md font-label">Full Dining Wing</button>
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label hover:border-primary">Light Refreshments</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Parking</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label tabular-nums hover:border-primary">40 Cars</button>
+              <button type="button" class="chip-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md font-label tabular-nums">120 Cars + Valet</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Photoshoot Area</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="chip-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md font-label">Garden Veranda</button>
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label hover:border-primary">Not Needed</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Rooms</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="chip-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md font-label tabular-nums">4 Suite Rooms</button>
+              <button type="button" class="chip-btn rounded-full border border-outline-variant bg-surface text-on-surface-variant px-3.5 py-1.5 text-label-md font-label tabular-nums hover:border-primary">2 Green Rooms</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hall Brochures -->
+      <section class="flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Hall Brochures</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Showing all 4 halls</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Brochure 1: Banyan Grand Hall (Best Match) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl border-2 border-primary bg-surface-container shadow-sm overflow-hidden flex flex-col h-full">
+            <div class="relative">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHBa2JakP2vHggH5SuQs1cy2jV5Qtj8qDKfmo9WffUcVbD-hJ06Hn6Iq32QKSulmxf23_QN7HdMtRbCU3vTjKq5f71yQBYHZyFnp-wpk4QBiz0NzhlAfA6LO0Liyya9nxFr_xeDesWvaQJxfYJFkpE1dv97fGlEO1SHUvufCc6-C0KpXRywi9nGT0gGo05Yrerbze-HvhkSWmEyg-RP58QjXhmL6zWudOAkFusb0xMtbxjAB06TA2CpysjQQ" alt="Banyan Grand Hall" class="w-full h-56 object-cover" data-stitch-original-src="e516f7eb1967167f===../../images/hall_banyan_grand.jpg">
+              <span data-component-id="badge-best-match" data-component-type="badge" data-component-variant="status" role="status" class="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-accent-gold px-3.5 py-1 text-on-accent-gold shadow-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">star</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Best Match</span>
+              </span>
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Banyan Grand Hall</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">600 seats • AC • 4 Rooms • 120-Car Parking</p>
+                </div>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">$1,450</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Our flagship chandelier ballroom with a full banquet dining wing, stage rigging, and direct access to the garden photoshoot veranda.</p>
+              <div class="pt-4 mt-auto border-t border-outline-variant flex items-center justify-between gap-3">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary font-semibold">Matches all 8 criteria</span>
+                <a href="../3d-hall-tour/3DHallTour.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-on-primary shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">View in 3D</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Brochure 2: Lotus Hall -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl border border-outline-variant bg-surface-container shadow-sm overflow-hidden flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJZutHaU7M7oX-swqbnb-TW5WlgvTM7OZelGwiFA1L77i0kf8KTrF_3reWLai57sUZ5CcNvXMQDo3wekg54mW3hUDRsAwQp29O8DV9aLsdxeWj6LuO-_z1ImnBR2JtojnlbTJEOohPHpvfj2PwbG3-FzKczyS0zsvmHKeZYEs8leHMm4QypINMjc_40G_MHzcKo2kvVr4rfFpaIVk9f2_1SmmwwYQXWFgvm8R6urTa_PgIlw" alt="Lotus Hall" class="w-full h-56 object-cover" data-stitch-original-src="abf30238646cce51===../../images/hall_lotus.jpg">
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Lotus Hall</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">300 seats • AC • 2 Rooms • 80-Car Parking</p>
+                </div>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">$920</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Graceful arched hall with warm timber beams, dedicated buffet alcove, and natural daylight.</p>
+              <div class="pt-4 mt-auto border-t border-outline-variant flex items-center justify-end">
+                <a href="../3d-hall-tour/3DHallTour.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-on-primary shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">View in 3D</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Brochure 3: Neem Courtyard Hall -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl border border-outline-variant bg-surface-container shadow-sm overflow-hidden flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2s1PFwgTWlxH6Np6tp1hXNdCnWMxZgxU48whIUArOqb_AsXLOqENvVS7VVwoRjTfov4IiYRb1FP7KccDJxLw-UA9gPzHqeqtX7w-wocxEvXmoise0JVvBpqEcglHvoFkiORj5my4Py5fYlIpSysIoN0mDCESdkJqC69EHPabav2x2myFrYW5VMMqylUT7YwUAtRnjgoB5UN8VcbQmIWSv6tmVGutlgOR8nWapL9JqcTMlexSXBA0_S7vvhd82" alt="Neem Courtyard Hall" class="w-full h-56 object-cover" data-stitch-original-src="6d3df2708492fe51===../../images/hall_neem_courtyard.jpg">
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Neem Courtyard Hall</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">180 seats • Non-AC • 2 Rooms • 50-Car Parking</p>
+                </div>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">$580</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Shaded open-air brick and timber colonnade surrounded by mature neem trees for daytime gatherings.</p>
+              <div class="pt-4 mt-auto border-t border-outline-variant flex items-center justify-end">
+                <a href="../3d-hall-tour/3DHallTour.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-on-primary shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">View in 3D</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Brochure 4: Teak Studio Hall -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl border border-outline-variant bg-surface-container shadow-sm overflow-hidden flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBQ8uqhFpxmIRpzGiDf2pPuGLDTE2B2spl-q8-Y6E7Wb6c6jz83gSEwJ6bp34f1r-T2ns6zjLmGB2fLlH37-96ZNCJQFi8POR7o0uL1Zb0kNVaH_U3Z74jyKqT_yW3a4RMw--mv8PX-U3_dgjFMAKTMmTQtqqoo2LgFqXyt4bQd2XbibI_OIXN9mxxiGRvraq1maqa2RKLNAqh0H6AEVJgSEiBXxrIfrwepJvThzzZyfTy0skbAfuCRRe-" alt="Teak Studio Hall" class="w-full h-56 object-cover" data-stitch-original-src="46a79057a616ea01===../../images/hall_teak_studio.jpg">
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Teak Studio Hall</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">80 seats • AC • 1 Green Room • 30-Car Parking</p>
+                </div>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">$340</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Intimate acoustic timber studio tailored for workshops, recitals, and neighborhood assemblies.</p>
+              <div class="pt-4 mt-auto border-t border-outline-variant flex items-center justify-end">
+                <a href="../3d-hall-tour/3DHallTour.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-on-primary shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">View in 3D</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark-brown text-on-dark-brown py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Community Hall • Civic &amp; Cultural Commons</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-brown/80">418 Commons Boulevard, Oakwood District • (555) 234-8910</span>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.parentElement;
+        group.querySelectorAll('.chip-btn').forEach((sibling) => {
+          sibling.classList.remove('bg-primary', 'text-on-primary');
+          sibling.classList.add('border', 'border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+        });
+        btn.classList.remove('border', 'border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+        btn.classList.add('bg-primary', 'text-on-primary');
+      });
+    });
+  </script>
+
+
+</body></html>
