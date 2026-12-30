@@ -1,5 +1,9 @@
 import React, { useMemo, useEffect, useState } from 'react';
-import { SESSION_WINDOWS, TODAY_DEC_2026, formatInr } from '../data/halls';
+import {
+  SESSION_WINDOWS,
+  getMinimumBookableDayDec2026,
+  formatInr,
+} from '../data/halls';
 import {
   AUSPICIOUS_DATES_DEC_2026,
   FAMILY_CALENDARS,
@@ -31,20 +35,27 @@ export const ChooseYourDatePage: React.FC = () => {
     available: boolean;
     message: string;
   } | null>(null);
+  const minimumBookableDay = getMinimumBookableDayDec2026();
 
   // Ensure selected day is valid and not fully reserved/past
   const activeDay = useMemo(() => {
     if (
-      state.selectedDayDec2026 >= TODAY_DEC_2026 &&
+      state.selectedDayDec2026 >= minimumBookableDay &&
       !isDayFullyReserved(selectedHall.id, state.selectedDayDec2026)
     ) {
       return state.selectedDayDec2026;
     }
-    for (let d = TODAY_DEC_2026; d <= 31; d++) {
+    for (let d = minimumBookableDay; d <= 31; d++) {
       if (!isDayFullyReserved(selectedHall.id, d)) return d;
     }
-    return 18;
-  }, [state.selectedDayDec2026, selectedHall.id, isDayFullyReserved]);
+    return 31;
+  }, [state.selectedDayDec2026, selectedHall.id, isDayFullyReserved, minimumBookableDay]);
+
+  useEffect(() => {
+    if (state.selectedDayDec2026 !== activeDay) {
+      updateState({ selectedDayDec2026: activeDay });
+    }
+  }, [activeDay, state.selectedDayDec2026, updateState]);
 
   // Ensure selected session on activeDay is not reserved
   useEffect(() => {
@@ -60,7 +71,7 @@ export const ChooseYourDatePage: React.FC = () => {
 
   const suggestedFreeDates = useMemo(() => {
     const free: { day: number; label: string }[] = [];
-    for (let d = TODAY_DEC_2026; d <= 31; d++) {
+    for (let d = minimumBookableDay; d <= 31; d++) {
       if (!isDayFullyReserved(selectedHall.id, d)) {
         const dow = DAY_NAMES_DEC_2026[(d - 1) % 7];
         free.push({ day: d, label: `${dow}, Dec ${d}` });
@@ -68,12 +79,12 @@ export const ChooseYourDatePage: React.FC = () => {
       }
     }
     return free;
-  }, [selectedHall.id, isDayFullyReserved]);
+  }, [selectedHall.id, isDayFullyReserved, minimumBookableDay]);
 
   // Recommend ONLY dates from auspiciousDates.ts that are free for the selected hall
   const freeAuspiciousDates = useMemo(() => {
     return AUSPICIOUS_DATES_DEC_2026.filter((entry) => {
-      if (entry.dayDec2026 < TODAY_DEC_2026) return false;
+      if (entry.dayDec2026 < minimumBookableDay) return false;
       if (isSlotReserved(selectedHall.id, entry.dayDec2026, entry.suggestedSession)) return false;
       if (
         state.selectedCalendar !== 'Not sure (Ask elders or priest)' &&
@@ -83,7 +94,7 @@ export const ChooseYourDatePage: React.FC = () => {
       }
       return true;
     });
-  }, [selectedHall.id, state.selectedCalendar, isSlotReserved]);
+  }, [selectedHall.id, state.selectedCalendar, isSlotReserved, minimumBookableDay]);
 
   const verifiedFreeCount = useMemo(
     () => freeAuspiciousDates.filter((d) => d.verified).length,
@@ -123,7 +134,7 @@ export const ChooseYourDatePage: React.FC = () => {
       return;
     }
 
-    if (day < TODAY_DEC_2026) {
+    if (day < minimumBookableDay) {
       setPriestCheckResult({
         day,
         session: priestSession,
@@ -320,7 +331,7 @@ export const ChooseYourDatePage: React.FC = () => {
                   </span>
                   <input
                     type="date"
-                    min="2026-12-04"
+                    min={`2026-12-${String(minimumBookableDay).padStart(2, '0')}`}
                     max="2026-12-31"
                     value={priestDateInput}
                     onChange={(e) => {
@@ -446,7 +457,7 @@ export const ChooseYourDatePage: React.FC = () => {
 
                 {Array.from({ length: 31 }, (_, idx) => {
                   const dayNum = idx + 1;
-                  const isPast = dayNum < TODAY_DEC_2026;
+                  const isPast = dayNum < minimumBookableDay;
                   const isReserved = !isPast && isDayFullyReserved(selectedHall.id, dayNum);
                   const isAuspicious = !isPast && !isReserved && auspiciousDaySet.has(dayNum);
                   const dimmedByFilter = showAuspiciousOnly && !isAuspicious;

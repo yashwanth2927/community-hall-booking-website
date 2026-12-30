@@ -3,9 +3,11 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { GoogleGenAI, Type, ThinkingLevel } from '@google/genai';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import Razorpay from 'razorpay';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -130,6 +132,124 @@ const SESSION_LABELS: Record<SessionId, string> = {
   fullday: 'Full Day (7:00 AM – 11:30 PM)',
 };
 
+interface PaymentQuoteRequest {
+  hallId: HallId;
+  session: SessionId;
+  selectedDayDec2026: number;
+  guestCount: number;
+  selectedMenuIds: string[];
+  vegGuests: number;
+  nonVegGuests: number;
+  foodSkipped: boolean;
+  decorationId: DecorationId;
+  addons: Record<AddonId, boolean>;
+  paymentPlan: 'advance' | 'full';
+  paymentMethod: 'card' | 'upi';
+}
+
+function getMinimumBookableDayDec2026(): number {
+  const now = new Date();
+  if (now.getFullYear() < 2026) return 4;
+  if (now.getFullYear() > 2026) return 32;
+  if (now.getMonth() < 11) return 4;
+  if (now.getMonth() > 11) return 32;
+  return Math.max(4, now.getDate());
+}
+
+function getPaymentQuote(
+  value: unknown
+): { amountInr: number; totalInr: number; bookingHash: string; paymentMethod: 'card' | 'upi' } | null {
+  if (!value || typeof value !== 'object') return null;
+  const request = value as Partial<PaymentQuoteRequest>;
+  if (
+    typeof request.hallId !== 'string' ||
+    !Object.hasOwn(HALL_CATALOG, request.hallId) ||
+    typeof request.session !== 'string' ||
+    !Object.hasOwn(SESSION_LABELS, request.session) ||
+    !Number.isInteger(request.selectedDayDec2026) ||
+    (request.selectedDayDec2026 as number) < getMinimumBookableDayDec2026() ||
+    (request.selectedDayDec2026 as number) > 31 ||
+    !Number.isInteger(request.guestCount) ||
+    (request.guestCount as number) < 1 ||
+    (request.guestCount as number) > HALL_CATALOG[request.hallId as HallId].capacity ||
+    !Array.isArray(request.selectedMenuIds) ||
+    !request.selectedMenuIds.every(
+      (id) => typeof id === 'string' && Object.hasOwn(MENU_CATALOG, id)
+    ) ||
+    !Number.isInteger(request.vegGuests) ||
+    (request.vegGuests as number) < 0 ||
+    (request.vegGuests as number) > 600 ||
+    !Number.isInteger(request.nonVegGuests) ||
+    (request.nonVegGuests as number) < 0 ||
+    (request.nonVegGuests as number) > 600 ||
+    typeof request.foodSkipped !== 'boolean' ||
+    typeof request.decorationId !== 'string' ||
+    !Object.hasOwn(DECOR_PRICES, request.decorationId) ||
+    !request.addons ||
+    typeof request.addons !== 'object' ||
+    !['stage', 'sound', 'lighting', 'photographer'].every(
+      (id) => typeof request.addons?.[id as AddonId] === 'boolean'
+    ) ||
+    (request.paymentPlan !== 'advance' && request.paymentPlan !== 'full') ||
+    (request.paymentMethod !== 'card' && request.paymentMethod !== 'upi')
+  ) {
+    return null;
+  }
+
+  const hall = HALL_CATALOG[request.hallId as HallId];
+  const decor = DECOR_PRICES[request.decorationId as DecorationId];
+  const selectedIds = new Set(request.selectedMenuIds);
+  let vegPerPlate = 0;
+  let nonVegPerPlate = 0;
+  for (const item of Object.values(MENU_CATALOG)) {
+    if (!selectedIds.has(item.id)) continue;
+    if (item.diet === 'veg') vegPerPlate += item.pricePerPlate;
+    if (item.diet === 'nonveg' || item.category === 'Welcome Drinks') {
+      nonVegPerPlate += item.pricePerPlate;
+    }
+  }
+
+  const foodCost = request.foodSkipped
+    ? 0
+    : vegPerPlate * (request.vegGuests as number) +
+      nonVegPerPlate * (request.nonVegGuests as number);
+  const addonsTotal = Object.entries(ADDON_PRICES).reduce(
+    (sum, [id, addon]) =>
+      sum + (request.addons?.[id as AddonId] ? addon.price : 0),
+    0
+  );
+  const totalInr = hall.ratesInr[request.session as SessionId] + decor.price + addonsTotal + foodCost;
+  const bookingHash = createHash('sha256')
+    .update(
+      JSON.stringify({
+        hallId: request.hallId,
+        session: request.session,
+        selectedDayDec2026: request.selectedDayDec2026,
+        guestCount: request.guestCount,
+        selectedMenuIds: [...selectedIds].sort(),
+        vegGuests: request.vegGuests,
+        nonVegGuests: request.nonVegGuests,
+        foodSkipped: request.foodSkipped,
+        decorationId: request.decorationId,
+        addons: {
+          stage: request.addons.stage,
+          sound: request.addons.sound,
+          lighting: request.addons.lighting,
+          photographer: request.addons.photographer,
+        },
+        paymentPlan: request.paymentPlan,
+        paymentMethod: request.paymentMethod,
+      })
+    )
+    .digest('hex');
+  return {
+    totalInr,
+    amountInr: request.paymentPlan === 'advance' ? Math.round(totalInr * 0.25) : totalInr,
+    bookingHash,
+    paymentMethod: request.paymentMethod,
+  };
+}
+
 const SAMPLE_DATES_SUMMARY =
   'Dec 7 (Morning, Tamil Panchangam - Sample not verified), Dec 9 (Evening, Vikram Samvat - Sample not verified), Dec 11 (Evening, Hijri - Sample not verified), Dec 14 (Morning, Telugu/Kannada - Sample not verified), Dec 16 (Full Day, Malayalam - Sample not verified), Dec 18 (Morning, Sikh/Nanakshahi - Sample not verified), Dec 22 (Evening, Christian/Gregorian - Sample not verified), Dec 24 (Full Day, Tamil Panchangam - Sample not verified), Dec 27 (Full Day, Vikram Samvat - Sample not verified), Dec 29 (Morning, Telugu/Kannada - Sample not verified).';
 
@@ -211,11 +331,20 @@ async function startServer() {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'", "'unsafe-inline'"],
+          scriptSrc: ["'self'", "'unsafe-inline'", 'https://checkout.razorpay.com'],
           styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
           fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
           imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
-          connectSrc: ["'self'", 'ws:', 'wss:', 'https://*.supabase.co', 'https://api.emailjs.com'],
+          connectSrc: [
+            "'self'",
+            'ws:',
+            'wss:',
+            'https://*.supabase.co',
+            'https://api.emailjs.com',
+            'https://*.razorpay.com',
+          ],
+          frameSrc: ['https://*.razorpay.com'],
+          formAction: ["'self'", 'https://*.razorpay.com'],
           frameAncestors: ["'none'"],
           objectSrc: ["'none'"],
           baseUri: ["'self'"],
@@ -232,6 +361,107 @@ async function startServer() {
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     message: { error: 'Too many AI Planner requests. Please wait before trying again.' },
+  });
+  const paymentLimiter = rateLimit({
+    windowMs: 10 * 60 * 1000,
+    limit: 30,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { error: 'Too many payment requests. Please wait before trying again.' },
+  });
+
+  app.post('/api/payments/order', paymentLimiter, async (req, res) => {
+    const quote = getPaymentQuote(req.body?.booking);
+    if (!quote) {
+      res.status(400).json({ error: 'The booking details are invalid.' });
+      return;
+    }
+
+    const keyId = process.env.RAZORPAY_KEY_ID || process.env.VITE_RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    if (!keyId || !keySecret) {
+      res.status(503).json({ error: 'Razorpay is not configured on the server.' });
+      return;
+    }
+
+    try {
+      const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
+      const order = await razorpay.orders.create({
+        amount: quote.amountInr * 100,
+        currency: 'INR',
+        receipt: `ch_${randomUUID().replace(/-/g, '').slice(0, 32)}`,
+        notes: { booking_hash: quote.bookingHash },
+      });
+      res.json({
+        orderId: order.id,
+        keyId,
+        amount: order.amount,
+        currency: order.currency,
+      });
+    } catch (error: unknown) {
+      console.error('Razorpay order creation failed:', error);
+      res.status(502).json({ error: 'Could not start the Razorpay payment. Please try again.' });
+    }
+  });
+
+  app.post('/api/payments/verify', paymentLimiter, async (req, res) => {
+    const quote = getPaymentQuote(req.body?.booking);
+    const orderId = req.body?.razorpay_order_id;
+    const paymentId = req.body?.razorpay_payment_id;
+    const signature = req.body?.razorpay_signature;
+    if (
+      !quote ||
+      typeof orderId !== 'string' ||
+      !/^order_[A-Za-z0-9]+$/.test(orderId) ||
+      typeof paymentId !== 'string' ||
+      !/^pay_[A-Za-z0-9]+$/.test(paymentId) ||
+      typeof signature !== 'string' ||
+      !/^[a-f\d]{64}$/i.test(signature)
+    ) {
+      res.status(400).json({ error: 'The payment verification details are invalid.' });
+      return;
+    }
+
+    const keyId = process.env.RAZORPAY_KEY_ID || process.env.VITE_RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    if (!keyId || !keySecret) {
+      res.status(503).json({ error: 'Razorpay is not configured on the server.' });
+      return;
+    }
+
+    const expectedSignature = createHmac('sha256', keySecret)
+      .update(`${orderId}|${paymentId}`)
+      .digest();
+    const suppliedSignature = Buffer.from(signature, 'hex');
+    if (!timingSafeEqual(expectedSignature, suppliedSignature)) {
+      res.status(400).json({ error: 'The payment signature could not be verified.' });
+      return;
+    }
+
+    try {
+      const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
+      const [order, payment] = await Promise.all([
+        razorpay.orders.fetch(orderId),
+        razorpay.payments.fetch(paymentId),
+      ]);
+      if (
+        payment.order_id !== order.id ||
+        order.notes?.booking_hash !== quote.bookingHash ||
+        order.amount !== quote.amountInr * 100 ||
+        payment.amount !== quote.amountInr * 100 ||
+        order.currency !== 'INR' ||
+        payment.currency !== 'INR' ||
+        payment.status !== 'captured' ||
+        payment.method !== quote.paymentMethod
+      ) {
+        res.status(409).json({ error: 'The payment is not captured for this booking.' });
+        return;
+      }
+      res.json({ verified: true });
+    } catch (error: unknown) {
+      console.error('Razorpay payment verification failed:', error);
+      res.status(502).json({ error: 'Could not verify the payment with Razorpay.' });
+    }
   });
 
   app.post('/api/ai-planner', aiPlannerLimiter, (req, res, next) => {

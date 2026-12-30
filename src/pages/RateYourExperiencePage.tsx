@@ -2,12 +2,9 @@ import React, { useState } from 'react';
 import { useBooking } from '../context/BookingContext';
 import { PageBanner, ProgressCard } from '../components/PageBanner';
 import { Footer } from '../components/Footer';
-import { useAuth } from '../context/AuthContext';
-import { SupabaseAccountPanel } from '../components/SupabaseAccountPanel';
 
 export const RateYourExperiencePage: React.FC = () => {
   const { state, updateState, addReview, navigate } = useBooking();
-  const { user } = useAuth();
   const [stars, setStars] = useState<number>(5);
   const [reviewerName, setReviewerName] = useState<string>(state.organizerName);
   const [comment, setComment] = useState<string>('');
@@ -23,10 +20,6 @@ export const RateYourExperiencePage: React.FC = () => {
     }
     if (!comment.trim()) {
       setErrorMsg('Please write a short comment about your experience.');
-      return;
-    }
-    if (!user) {
-      setErrorMsg('Sign in to your account before submitting a review.');
       return;
     }
     setErrorMsg('');
@@ -67,11 +60,9 @@ export const RateYourExperiencePage: React.FC = () => {
                 How Was Booking With Community Hall?
               </h2>
               <p className="font-body text-body-md text-on-surface-variant mt-1">
-                Your review will be published on the Home page with your name.
+                Your chosen name and review will appear publicly on the Home page.
               </p>
             </div>
-
-            {!user && <SupabaseAccountPanel fullName={reviewerName} />}
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               {!state.organizerName.trim() ? (
@@ -114,9 +105,8 @@ export const RateYourExperiencePage: React.FC = () => {
                         aria-label={`${starVal} star${starVal > 1 ? 's' : ''}`}
                         aria-checked={stars === starVal}
                         role="radio"
-                        className={`p-1.5 rounded-lg hover:bg-surface-container-high transition-colors duration-150 ${
-                          filled ? 'text-primary' : 'text-outline'
-                        }`}
+                        className={`p-1.5 rounded-lg hover:bg-surface-container-high transition-colors duration-150 ${filled ? 'text-primary' : 'text-outline'
+                          }`}
                       >
                         <span
                           className="material-symbols-outlined text-display-md"
@@ -160,10 +150,10 @@ export const RateYourExperiencePage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
-                  disabled={!user || submitting}
+                  disabled={submitting}
                   className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-on-primary shadow-sm hover:bg-primary-hover transition-colors duration-150 font-label text-label-lg whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {submitting ? 'Saving review…' : 'Submit Review &amp; Finish'}
+                  {submitting ? 'Saving review…' : 'Submit Review & Finish'}
                 </button>
                 {state.bookingConfirmed && (
                   <button

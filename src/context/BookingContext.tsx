@@ -6,7 +6,7 @@ import {
   DECORATION_OPTIONS,
   ADDON_OPTIONS,
   INITIAL_REVIEWS,
-  TODAY_DEC_2026,
+  getMinimumBookableDayDec2026,
 } from '../data/halls';
 import { calculateFoodBreakdown, MenuItem } from '../data/menu';
 import type { FamilyCalendarId } from '../data/auspiciousDates';
@@ -101,6 +101,7 @@ export interface BookingState {
   // Step 7: Payment & Confirmation
   paymentPlan: 'advance' | 'full';
   paymentMethod: 'cash' | 'card' | 'upi';
+  paymentStatus: 'pending' | 'paid';
   bookingId: string;
   bookingConfirmed: boolean;
 }
@@ -213,6 +214,7 @@ const DEFAULT_STATE: BookingState = {
   traditionSummary: '',
   paymentPlan: 'advance',
   paymentMethod: 'upi',
+  paymentStatus: 'pending',
   bookingId: '',
   bookingConfirmed: false,
 };
@@ -347,6 +349,12 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
           urlHall !== base.selectedHallId
             ? getDefaultSeatingForHall(urlHall)
             : base.seatingStyle,
+      };
+    }
+    if (base.selectedDayDec2026 < getMinimumBookableDayDec2026()) {
+      base = {
+        ...base,
+        selectedDayDec2026: getMinimumBookableDayDec2026(),
       };
     }
     return base;
@@ -622,7 +630,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
 
   const isSlotReserved = useCallback(
     (hallId: HallId, day: number, session: SessionId): boolean => {
-      if (day < TODAY_DEC_2026) return true;
+      if (day < getMinimumBookableDayDec2026()) return true;
       const hall = HALLS.find((h) => h.id === hallId) ?? HALLS[0];
       const baseSlots = hall.reservedSlotsDec2026[day] ?? [];
       const extraSlots = customReservations[`${hallId}-${day}`] ?? [];
@@ -639,7 +647,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
 
   const isDayFullyReserved = useCallback(
     (hallId: HallId, day: number): boolean => {
-      if (day < TODAY_DEC_2026) return true;
+      if (day < getMinimumBookableDayDec2026()) return true;
       return (
         isSlotReserved(hallId, day, 'morning') &&
         isSlotReserved(hallId, day, 'evening') &&
@@ -738,7 +746,6 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       }
       const userName = (authorName.trim() || state.organizerName.trim()).slice(0, 120);
       if (!userName) return;
-      if (!user) throw new Error('Sign in before submitting a review.');
       if (!supabase) throw new Error('Supabase is not configured; this review was not saved online.');
       const newItem: ReviewItem = {
         id: '',
@@ -750,7 +757,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       const { data, error } = await supabase
         .from('reviews')
         .insert({
-          user_id: user.id,
+          user_id: user?.id ?? null,
           stars: newItem.stars,
           quote: newItem.quote,
           author: newItem.author,
@@ -758,6 +765,11 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
         })
         .select('id')
         .single();
+      if (error?.code === '42501') {
+        throw new Error(
+          'Guest reviews are not enabled in Supabase yet. Run supabase/migrations/20261229000000_guest_reviews.sql in the Supabase SQL Editor, then try again.'
+        );
+      }
       if (error) throw new Error(`Could not save your review online: ${error.message}`);
       setReviews((prev) => [{ ...newItem, id: data.id }, ...prev]);
     },
@@ -777,7 +789,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       const estimatedLeftoverKg = Math.max(2, Math.round(clampedGuests * 0.06));
       const dayPatch =
         plan.suggestedDayDec2026 &&
-        plan.suggestedDayDec2026 >= TODAY_DEC_2026 &&
+        plan.suggestedDayDec2026 >= getMinimumBookableDayDec2026() &&
         plan.suggestedDayDec2026 <= 31 &&
         !isSlotReserved(hall.id, plan.suggestedDayDec2026, plan.sessionId)
           ? { selectedDayDec2026: plan.suggestedDayDec2026 }

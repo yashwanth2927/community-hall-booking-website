@@ -53,6 +53,15 @@ export const IMAGES = {
 
 export const TODAY_DEC_2026 = 4;
 
+export function getMinimumBookableDayDec2026(): number {
+  const now = new Date();
+  if (now.getFullYear() < 2026) return TODAY_DEC_2026;
+  if (now.getFullYear() > 2026) return 32;
+  if (now.getMonth() < 11) return TODAY_DEC_2026;
+  if (now.getMonth() > 11) return 32;
+  return Math.max(TODAY_DEC_2026, now.getDate());
+}
+
 export const HALLS: HallInfo[] = [
   {
     id: 'banyan',

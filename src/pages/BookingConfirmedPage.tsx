@@ -25,6 +25,18 @@ export const BookingConfirmedPage: React.FC = () => {
   ].filter(Boolean);
 
   const displayName = state.organizerName.trim() || 'Guest';
+  const paymentStatusText =
+    state.paymentStatus === 'paid'
+      ? `Payment Successful — ${methodTitle} via Razorpay.`
+      : state.paymentMethod === 'cash'
+        ? state.paymentPlan === 'advance'
+          ? `Pay at Venue — ${formatInr(pricing.advanceAmount)} pending; ${formatInr(
+              pricing.remainingOnDay
+            )} remaining on event day.`
+          : `Pay at Venue — ${formatInr(pricing.total)} pending.`
+        : `Payment Pending — Pay ${formatInr(
+            state.paymentPlan === 'advance' ? pricing.advanceAmount : pricing.total
+          )} at the hall office.`;
 
   return (
     <div className="flex-1 flex flex-col">
@@ -111,15 +123,7 @@ export const BookingConfirmedPage: React.FC = () => {
                   Payment Status
                 </dt>
                 <dd className="font-title text-title-md text-primary tabular-nums mt-1">
-                  {state.paymentPlan === 'advance'
-                    ? `Payment Status: Pending — Pay ${formatInr(
-                        pricing.advanceAmount
-                      )} advance (${methodTitle}) at the hall office (${formatInr(
-                        pricing.remainingOnDay
-                      )} remaining on event day)`
-                    : `Payment Status: Pending — Pay ${formatInr(
-                        pricing.total
-                      )} (${methodTitle}) at the hall office`}
+                  {paymentStatusText}
                 </dd>
               </div>
             </dl>
